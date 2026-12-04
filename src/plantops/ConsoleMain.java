@@ -10,6 +10,8 @@ import plantops.model.ItemRepository;
 
 public class ConsoleMain {
     public static void main(String[] args) {
+        System.out.println(System.getProperty("user.name"));
+        System.out.println(java.time.LocalDateTime.now().toString());
         // repo is typed as the PlantRepository interface but holds an InMemoryPlantRepository
         ItemRepository repo = new InMemoryItemRepository();
 
