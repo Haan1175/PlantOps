@@ -25,17 +25,20 @@ import javax.swing.ListSelectionModel;
  */
 public class ItemView extends JFrame {
 
+    //fields that the user types plant details
     private final JTextField commonNameField = new JTextField(20);
     private final JTextField speciesField = new JTextField(20);
     private final JTextField priceField = new JTextField(8);
     private final JCheckBox indoorSafeBox = new JCheckBox("Indoor safe");
     private final JCheckBox petSafeBox = new JCheckBox("Pet safe");
 
+   // the four crud buttons
     private final JButton createButton = new JButton("Create");
     private final JButton updateButton = new JButton("Update");
     private final JButton deleteButton = new JButton("Delete");
     private final JButton clearButton = new JButton("Clear");
 
+    //table of plants and status lines
     private final ItemTableModel tableModel = new ItemTableModel();
     private final JTable table = new JTable(tableModel);
     private final JLabel statusLabel = new JLabel(" ");
@@ -45,12 +48,14 @@ public class ItemView extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout(8, 8));
 
+        //table in the center, one row can be selected at a time
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.getColumnModel().getColumn(0).setMaxWidth(50);
         table.getColumnModel().getColumn(3).setMaxWidth(80);
         table.getColumnModel().getColumn(4).setMaxWidth(90);
         add(new JScrollPane(table), BorderLayout.CENTER);
 
+        //form on the right with labels
         JPanel form = new JPanel(new GridLayout(0, 1, 4, 4));
         form.setBorder(BorderFactory.createTitledBorder("Plant details"));
         form.add(new JLabel("Common name:"));
@@ -62,6 +67,7 @@ public class ItemView extends JFrame {
         form.add(indoorSafeBox);
         form.add(petSafeBox);
 
+        //buttons in 2x2 grid
         JPanel buttons = new JPanel(new GridLayout(2, 2, 4, 4));
         buttons.add(createButton);
         buttons.add(updateButton);
@@ -82,6 +88,7 @@ public class ItemView extends JFrame {
         setLocationRelativeTo(null);
     }
 
+    //Lets controller attach code to the buttons
     public void addCreateListener(ActionListener listener) {
         createButton.addActionListener(listener);
     }
@@ -106,6 +113,7 @@ public class ItemView extends JFrame {
         });
     }
 
+    //Returns the form value as typed, which the controller then checks and converts
     public String getCommonNameInput() {
         return commonNameField.getText();
     }
@@ -134,6 +142,7 @@ public class ItemView extends JFrame {
         return tableModel.getPlantRow(table.getSelectedRow());
     }
 
+    //Copies a plant's vlaues into the form so it can be edited
     public void fillForm(Item plant) {
         commonNameField.setText(plant.getCommonName());
         speciesField.setText(plant.getSpecies());
@@ -142,6 +151,7 @@ public class ItemView extends JFrame {
         petSafeBox.setSelected(plant.getPetSafe());
     }
 
+    //empties the form and deselects the table
     public void clearForm() {
         table.clearSelection();
         commonNameField.setText("");
@@ -152,6 +162,7 @@ public class ItemView extends JFrame {
         commonNameField.requestFocusInWindow();
     }
 
+    // Success messages in green, errors in red
     public void showMessage(String message) {
         statusLabel.setForeground(new Color(0, 110, 0));
         statusLabel.setText(message);
@@ -162,6 +173,7 @@ public class ItemView extends JFrame {
         statusLabel.setText(message);
     }
 
+    //Creates a yes/no dialogue and returns true if yes is clicked
     public boolean confirm(String question) {
         int answer = JOptionPane.showConfirmDialog(this, question,
                 "Please confirm", JOptionPane.YES_NO_OPTION);
