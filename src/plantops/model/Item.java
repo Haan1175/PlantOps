@@ -4,7 +4,7 @@
  */
 
 package plantops.model;
-public class Plant {
+public class Item {
     // Initialize fields
     private int id;
     private String commonName;
@@ -13,7 +13,7 @@ public class Plant {
     private boolean indoorSafe;
     private boolean petSafe;
     // Create plant constructor and called set constructor to prevent invalid values from being passed
-    public Plant (int id, String commonName, String species, double price, boolean indoorSafe, boolean petSafe){
+    public Item(int id, String commonName, String species, double price, boolean indoorSafe, boolean petSafe){
         setId(id);
         setCommonName(commonName);
         setSpecies(species);

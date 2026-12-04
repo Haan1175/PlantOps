@@ -11,14 +11,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class InMemoryPlantRepository implements PlantRepository {
+public class InMemoryItemRepository implements ItemRepository {
     //Write all changes and additions to this array
-    private final List<Plant> plants = new ArrayList<>();
+    private final List<Item> plants = new ArrayList<>();
     private int nextId = 1;
 
     //Create and Update
     @Override
-    public Plant save(Plant plant) {
+    public Item save(Item plant) {
         //If it doesn't exist then add to list
         if (plant.getId() == 0) {
             plant.setId(nextId++);
@@ -40,37 +40,37 @@ public class InMemoryPlantRepository implements PlantRepository {
 
     //Find by implementations
     @Override
-    public Optional<Plant> findById(int id){
+    public Optional<Item> findById(int id){
         return plants.stream().filter(p -> p.getId() == id).findFirst();
     }
 
     @Override
-    public List<Plant> findAll() {
+    public List<Item> findAll() {
         return new ArrayList<>(plants);
     }
 
     @Override
-    public List<Plant> findByCommonName(String commonName) {
+    public List<Item> findByCommonName(String commonName) {
         return plants.stream().filter(p -> p.getCommonName().equalsIgnoreCase(commonName)).toList();
     }
 
     @Override
-    public List<Plant> findBySpecies(String species) {
+    public List<Item> findBySpecies(String species) {
         return plants.stream().filter(p -> p.getSpecies().equalsIgnoreCase(species)).toList();
     }
 
     @Override
-    public Optional<Plant> findByPrice(double price) {
+    public Optional<Item> findByPrice(double price) {
         return plants.stream().filter(p -> p.getPrice() == price).findFirst();
     }
 
     @Override
-    public List<Plant> findByIndoorSafe(boolean indoorSafe) {
+    public List<Item> findByIndoorSafe(boolean indoorSafe) {
         return plants.stream().filter(p -> p.getIndoorSafe() == indoorSafe).toList();
     }
 
     @Override
-    public List<Plant> findByPetSafe(boolean petSafe) {
+    public List<Item> findByPetSafe(boolean petSafe) {
         return plants.stream().filter(p -> p.getPetSafe() == petSafe).toList();
     }
 
