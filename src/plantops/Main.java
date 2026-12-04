@@ -14,6 +14,9 @@ import javax.swing.SwingUtilities;
 public class Main {
 
     public static void main(String[] args) {
+        System.out.println(System.getProperty("user.name"));
+        System.out.println(java.time.LocalDateTime.now().toString());
+
         // Built GUI in the Swing event thread
         SwingUtilities.invokeLater(() -> {
             ItemRepository repo = new InMemoryItemRepository();
