@@ -52,4 +52,12 @@ public class ItemTableModel extends AbstractTableModel {
             default: return null;
         }
     }
+    @Override
+    public Class<?> getColumnClass(int col) {
+        switch (col) {
+            case 0: return Integer.class;
+            case 4: return Boolean.class;
+            default: return String.class;
+        }
+    }
 }
