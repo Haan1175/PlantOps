@@ -18,6 +18,13 @@ public class Main {
         System.out.println("Created: " + repo.save(new Item(0, "Snake Plant", "Dracaena trifasciata", 18.50, true, false)));
         System.out.println("Created: " + repo.save(new Item(0, "Peace Lily", "Spathiphyllum", 12.00, true, false)));
         System.out.println("Created: " + repo.save(new Item(0, "Basil", "Ocimum basilicum", 4.25, true, true)));
+        System.out.println("Created: " + repo.save(new Item(0, "Golden Pothos","Epipremnum aureum", 10.25, true, false)));
+        System.out.println("Created: " + repo.save(new Item(0, "Parlor Palm","Chamaedorea elegans", 22.00, true, true)));
+        System.out.println("Created: " + repo.save(new Item(0, "Rubber Plant","Ficus elastica", 19.95, true, false)));
+        System.out.println("Created: " + repo.save(new Item(0, "Lavender","Lavandula angustifolia", 7.50, false, true)));
+        System.out.println("Created: " + repo.save(new Item(0, "Spider Plant","Chlorophytum comosum", 9.75, true, true)));
+        System.out.println("Created: " + repo.save(new Item(0, "Boston Fern","Nephrolepis exaltata", 14.00, true, true)));
+        System.out.println("Created: " + repo.save(new Item(0, "Aloe Vera","Aloe vera", 8.50, true, false)));
 
         // Show all plants
         System.out.println("\n=== List All Plants ===");
